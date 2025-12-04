@@ -1,0 +1,173 @@
+Setting up the Local Development Environment
+
+To begin, we'll set up a local development environment. This involves creating three files:
+
+
+
+
+
+index.html: For the web page structure.
+
+
+
+index.css: For styling the web page.
+
+
+
+index.ts: For JavaScript/TypeScript code.
+
+Variables: var, let, and const
+
+JavaScript provides three keywords for declaring variables: var, let, and const.
+
+
+
+
+
+const: Declares a constant variable, meaning its value cannot be reassigned after initialization. Attempting to change a const variable will result in an error.
+
+
+
+let: Declares a block-scoped local variable. Its value can be reassigned. This is generally preferred over var due to its clearer scope rules.
+
+
+
+var: Declares a function-scoped or globally-scoped variable. Its value can be reassigned. var has hoisting behavior and broader scope compared to let, which can sometimes lead to unexpected results.
+
+Functions in JavaScript
+
+Functions are blocks of code designed to perform a particular task. They help organize code into reusable units.
+
+There are several ways to declare functions in JavaScript:
+
+
+
+
+
+Function Declaration:
+
+function functionName() {
+  // code to be executed
+}
+
+
+
+Function Expression (using const or let):
+
+const functionName = function() {
+  // code to be executed
+};
+
+
+
+Arrow Functions (ES6):
+
+const functionName = () => {
+  // code to be executed
+};
+
+Functions create a scope, meaning variables declared inside them are typically not accessible from outside the function (especially with let and const). Functions are called by their name to execute their code.
+
+DOM Manipulation: Selecting HTML Elements
+
+To interact with HTML elements using JavaScript, we first need to select them. The document object provides several methods for this:
+
+
+
+
+
+document.getElementById(): Selects a single element by its id attribute. IDs should be unique within an HTML document. If multiple elements share the same ID, this method will return only the first one it encounters.
+
+document.getElementById('myElementId');
+
+
+
+document.getElementsByClassName(): Selects all elements with a specific class name. It returns an HTMLCollection (array-like object).
+
+document.getElementsByClassName('myClassName');
+
+
+
+document.querySelector(): Selects the first element that matches a specified CSS selector. This is a versatile method that can select by ID (#id), class (.class), tag name, or any other CSS selector.
+
+document.querySelector('#myElementId');
+document.querySelector('.myClassName');
+document.querySelector('div');
+
+
+
+document.querySelectorAll(): Selects all elements that match a specified CSS selector. It returns a NodeList.
+
+document.querySelectorAll('.myClassName');
+
+Modifying HTML Element Styles and Content
+
+Once an element is selected, you can modify its style and content.
+
+Changing Styles (CSS)
+
+To change an element's style, access its style property. Note that CSS properties written with hyphens (e.g., background-color) are converted to camelCase in JavaScript (e.g., backgroundColor).
+
+const myElement = document.getElementById('myElementId');
+if (myElement) { // Good practice to check if element exists
+  myElement.style.backgroundColor = 'purple';
+  myElement.style.fontSize = '20px';
+}
+
+Changing Content (Text and HTML)
+
+To change the text content of an element, use the textContent property.
+
+const myElement = document.getElementById('myElementId');
+if (myElement) {
+  myElement.textContent = 'New content here!';
+}
+
+Event Listeners
+
+Event listeners allow JavaScript to react to user interactions (like clicks, key presses) or browser events.
+
+Adding an Event Listener
+
+Use the addEventListener() method on an HTML element to attach an event handler.
+
+const myButton = document.querySelector('button');
+
+if (myButton) {
+  myButton.addEventListener('click', function() {
+    console.log('Button was clicked!');
+  });
+}
+
+
+
+
+
+The first argument is the event type (e.g., 'click', 'mouseover', 'keydown').
+
+
+
+The second argument is the function to execute when the event occurs.
+
+Practical Example: Counter and Text Update
+
+We can combine event listeners with content manipulation to create interactive features, such as updating a counter or changing text based on button clicks.
+
+let score = 0;
+const mainTag = document.getElementById('mainTagId'); // Assuming an H1 with this ID
+const clickButton = document.querySelector('button');
+
+if (clickButton && mainTag) {
+  clickButton.addEventListener('click', function() {
+    score++;
+    mainTag.textContent = `Hello World Counter - ${score}`;
+  });
+}
+
+Template Literals
+
+Template literals (backticks `) provide an easy way to embed expressions within strings. This is often more readable than traditional string concatenation.
+
+const name = 'Alice';
+const greeting = `Hello, ${name}!`; // greeting will be 
+

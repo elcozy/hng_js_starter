@@ -163,9 +163,41 @@ const createQuestionCard = () => {
         return [...arr].sort(() => Math.random() - 0.5);
     };
     console.log(selectedQuestion.choices);
+    //loop and eventslisters.
+
+    const test3 = [1, 2, 3, 4, 5, 6, 7, "string"];
+
+    const test4 = test3.map((e, i) => {
+        return `${e}` + "added";
+        // console.log({ e, i });
+    });
+    console.log(test3, test4);
+
+    let text = "";
+    let i = 0;
+    let isValid = true;
+
+    // while (isValid) {
+    //     text += "The number is " + i;
+    //     i++;
+    //     if(date ===12:00){
+    //         isValid =  false
+    //     }
+    // }
+
+    // for (let i = 0; i < ; i++) {
+    //     text += "The number is " + i + "<br>";
+    // }
+
+    // memoize, lazyload,  --> promise, async function (Lukuman)
+
+    // test3.forEach(()=>)
+
     shuffle(selectedQuestion.choices).forEach((val, idx) => {
         const btn = document.createElement("button");
         btn.textContent = val;
+        // btn.onclick =(()=>{ })
+
         btn.addEventListener("click", () => {
             const findItemIdx = selectedQuestion.choices.findIndex(
                 (curr) => curr === val
@@ -230,3 +262,8 @@ const spreadOpreator = () => {
 };
 // spreadOpreator();
 //end of spread operator
+
+const numb = 9;
+const bkTick = `hello worlds ${numb}`;
+
+const bkTickdd = "hello worlds" + numb;

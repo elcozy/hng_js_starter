@@ -1,0 +1,207 @@
+Setting up the Development Environment
+
+To start working with JavaScript, one can set up a local development environment. This typically involves creating:
+
+
+
+
+
+index.html
+
+
+
+index.css
+
+
+
+index.ts (or index.js for plain JavaScript)
+
+Variables: var, let, and const
+
+JavaScript provides three keywords for declaring variables: var, let, and const.
+
+const (Constant)
+
+
+
+
+
+Variables declared with const cannot be reassigned after their initial value is set.
+
+
+
+Attempting to change a const variable's value will result in an error.
+
+let (Block-scoped Variable)
+
+
+
+
+
+Variables declared with let can be reassigned.
+
+
+
+let variables are block-scoped, meaning they are only accessible within the block (e.g., a function or if statement) where they are defined.
+
+var (Function-scoped Variable)
+
+
+
+
+
+Variables declared with var can be reassigned.
+
+
+
+var variables are function-scoped. They are accessible throughout the entire function in which they are declared, or globally if declared outside any function.
+
+
+
+Recommendation: It is generally recommended to use let and const over var due to better scope management and to avoid common pitfalls associated with var's hoisting behavior and function-scoping.
+
+Functions
+
+Functions in JavaScript allow for organizing code into reusable blocks and creating scopes.
+
+Creating Functions
+
+There are several ways to define functions:
+
+
+
+
+
+Function Declaration:
+
+function functionName() {
+    // function body
+}
+
+
+
+Function Expression (using const or let):
+
+const functionName = function() {
+    // function body
+};
+
+
+
+Arrow Functions (modern syntax, often more concise):
+
+const functionName = () => {
+    // function body
+};
+
+Function Scope
+
+
+
+
+
+Functions create their own scope. Variables defined within a function (especially with let or const) are generally not accessible outside that function.
+
+
+
+This allows for breaking down complex tasks into smaller, manageable units, improving code organization and preventing variable name conflicts.
+
+DOM Manipulation: Interacting with HTML
+
+JavaScript can be used to dynamically control and modify HTML elements on a webpage. This is known as Document Object Model (DOM) manipulation.
+
+Selecting HTML Elements
+
+To manipulate an HTML element, you first need to select it. Common methods include:
+
+
+
+
+
+document.getElementById('idName'): Selects a single element by its id attribute. IDs should be unique.
+
+
+
+document.getElementsByClassName('className'): Selects all elements with a given class name, returning an HTMLCollection (array-like object).
+
+
+
+document.querySelector('.className') or document.querySelector('#idName'): Selects the first element that matches a specified CSS selector.
+
+
+
+document.querySelectorAll('.className'): Selects all elements that match a specified CSS selector, returning a NodeList.
+
+Note on IDs vs. Classes:
+
+
+
+
+
+An id should be unique to a single element on a page. It is ideal for selecting a specific, singular element (e.g., a page title).
+
+
+
+A class can be applied to multiple elements. It is useful for grouping elements that share common styling or behavior.
+
+Modifying Element Styles
+
+Once an element is selected, its CSS styles can be modified directly using JavaScript.
+
+Example: Changing background color and font size
+
+const mainTagId = document.getElementById('mainId'); // Assuming an HTML element with id="mainId"
+if (mainTagId) { // Check if the element exists to prevent errors
+    mainTagId.style.backgroundColor = 'purple';
+    mainTagId.style.fontSize = '20px';
+}
+
+CamelCase for CSS Properties:
+
+
+
+
+
+When modifying CSS properties via JavaScript, CSS properties with hyphens (e.g., background-color, font-size) are converted to camelCase (e.g., backgroundColor, fontSize). The hyphen is removed, and the letter following it is capitalized.
+
+Modifying Element Content
+
+To change the text content of an HTML element, you can use the textContent property.
+
+Example: Changing text content of an h1 tag
+
+const helloWorldTag = document.getElementById('helloWorld'); // Assuming an HTML element with id="helloWorld"
+if (helloWorldTag) {
+    helloWorldTag.textContent = 'Hello, text content changed!';
+}
+
+Event Listeners
+
+Event listeners allow JavaScript to react to user interactions or other events on a webpage, such as clicks, hovers, or key presses.
+
+Adding an Event Listener
+
+Use the addEventListener() method on an HTML element.
+
+Example: Adding a click event to a button
+
+const clickButton = document.querySelector('button'); // Selects the first button element
+if (clickButton) {
+    clickButton.addEventListener('click', () => {
+        console.log('Button was clicked!');
+        // Additional actions can be performed here
+    });
+}
+
+Event Listener Parameters
+
+
+
+
+
+The first parameter is the event type (e.g., 'click', 'scroll', 'mouseover').
+
+
+
+The second parameter is a function (the
+
